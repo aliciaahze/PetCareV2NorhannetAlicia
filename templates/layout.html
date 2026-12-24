@@ -1,0 +1,26 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETCARE - {{.Titre}}</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    {{if .StyleAccueil}}<link rel="stylesheet" href="/static/css/accueil.css">{{end}}
+</head>
+<body>
+    <header>
+        <h1><a href="/">PETCARE</a></h1>
+        <nav aria-label="Navigation principale">
+            <a href="/"{{if eq .Page "accueil"}} aria-current="page"{{end}}>Accueil</a>
+            <a href="/#comprendre">Comprendre son chien</a>
+            <a href="/#prevention">Prévention</a>
+        </nav>
+    </header>
+    {{template "contenu" .}}
+    <footer>
+        <p>PETCARE © 2026 — L'amour des animaux, au quotidien.</p>
+    </footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,282 @@
+.cartes {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 55px;
+}
+
+.carte {
+    width: 300px;
+    padding: 38px 30px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+    box-shadow: var(--ombre);
+    color: var(--texte);
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.carte:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(20, 45, 36, 0.13);
+}
+
+.carte h3 {
+    margin-bottom: 15px;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.carte p {
+    font-size: 14px;
+}
+
+
+
+.accueil {
+    max-width: 100%;
+    padding: 0;
+    text-align: left;
+}
+
+.hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 45px 10%;
+    background: var(--vert);
+    color: var(--creme);
+}
+
+.hero-contenu {
+    max-width: 620px;
+}
+
+.hero h2 {
+    margin-bottom: 18px;
+    color: var(--creme);
+    font-family: Georgia, serif;
+    font-size: 50px;
+    font-weight: normal;
+    line-height: 1.12;
+}
+
+.hero h2 span {
+    display: block;
+    color: var(--or-clair);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 510px;
+    margin-bottom: 22px;
+    color: #e0e5df;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bouton-principal,
+.bouton-secondaire {
+    display: inline-block;
+    padding: 16px 23px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.bouton-principal {
+    background: var(--or);
+    color: var(--vert);
+}
+
+.bouton-principal:hover {
+    background: var(--or-clair);
+}
+
+.bouton-secondaire {
+    border: 1px solid var(--or);
+    color: var(--creme);
+}
+
+.bouton-secondaire:hover {
+    background: var(--vert-clair);
+}
+
+.hero-decoration {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+
+
+.hero-decoration p {
+    margin-top: 20px;
+    color: var(--or-clair);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.presentation {
+    padding: 55px 12%;
+    background: var(--blanc);
+    text-align: center;
+}
+
+.presentation h2,
+.univers h2,
+.engagements h2 {
+    margin-bottom: 20px;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.presentation > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.9;
+}
+
+.univers {
+    padding: 55px 10%;
+}
+
+.univers-entete {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.univers-entete h2 {
+    margin-bottom: 0;
+}
+
+.univers-entete > p {
+    max-width: 300px;
+    font-size: 13px;
+}
+
+.univers .cartes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 0;
+}
+
+.univers .carte {
+    width: auto;
+    min-height: 260px;
+    padding: 25px;
+    border-top: 3px solid var(--or);
+}
+
+.carte-icone {
+    margin-bottom: 20px;
+    font-size: 45px;
+}
+
+.carte-categorie {
+    color: var(--or) !important;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.univers .carte h3 {
+    font-size: 23px;
+}
+
+.univers .carte > p:not(.carte-categorie) {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.carte-lien {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--vert);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.univers .carte:hover .carte-lien {
+    color: #a17b3d;
+}
+
+.engagements {
+    padding: 50px 10%;
+    background: #eee9dc;
+    text-align: center;
+}
+
+.engagements-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.engagements-cartes > div {
+    padding: 20px;
+}
+
+.engagements-cartes span {
+    color: var(--or);
+    font-size: 32px;
+}
+
+.engagements-cartes h3 {
+    margin: 15px 0;
+    color: var(--vert);
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.engagements-cartes p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hero-photo-chien {
+    display: block;
+    width: clamp(240px, 30vw, 390px);
+    height: clamp(300px, 34vw, 450px);
+    object-fit: cover;
+    border: 8px solid var(--blanc);
+    border-radius: 200px 200px 8px 8px;
+    box-shadow: 0 18px 45px rgba(20, 45, 36, 0.18);
+}
+.univers .carte { min-height: 0; padding: 32px; }
+.univers .carte h3 { font-weight: normal; }
+.univers .carte p { margin-bottom: 0; }
+.univers .carte:hover { transform: none; box-shadow: var(--ombre); }
+@media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: flex-start; padding: 55px 7%; }
+    .hero-decoration { align-self: center; }
+    .univers-entete { display: block; }
+    .univers-entete > p { margin-top: 15px; }
+}
+@media (max-width: 600px) {
+    .hero h2 { font-size: 39px; }
+    .univers .cartes, .engagements-cartes { grid-template-columns: 1fr; }
+    .univers, .presentation, .engagements { padding: 40px 6%; }
+    .hero-photo-chien { max-width: 100%; }
+    .presentation h2, .univers h2, .engagements h2 { font-size: 29px; }
+}
