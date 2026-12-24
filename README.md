@@ -34,6 +34,29 @@ Les critères de besoins et de santé devront être documentés séparément si 
 - [ ] À propos, FAQ, pages d'erreur et tests.
 - [ ] Prévention et autres fonctionnalités bonus.
 
+## Installation et lancement
+
+Prérequis : Go 1.22 ou version ultérieure et Git.
+
+```powershell
+git clone https://github.com/aliciaahze/PetCareV2.git
+cd PetCareV2
+go test ./...
+go run .
+```
+
+Ouvrir http://localhost:8080. Le serveur doit être lancé depuis la racine du dépôt.
+
+## Routes disponibles
+
+| Route | Description |
+| --- | --- |
+| GET / | Accueil et présentation des futurs univers |
+| GET /static/… | Feuilles de style |
+| Route inconnue | Page d'erreur 404 |
+
+Les sections Comprendre son chien et Prévention sont présentées sur l'accueil ; leurs pages dédiées seront ajoutées dans les branches suivantes. La photographie d'accueil provient d'Unsplash, comme dans la V1.
+
 ## Organisation Git
 
 Une branche par fonctionnalité ; commits réguliers et descriptifs en français avec la convention Conventional Commits. Tester avant de fusionner dans main.
