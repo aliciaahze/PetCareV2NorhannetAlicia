@@ -1,0 +1,60 @@
+.page-chiens { text-align: left; }
+.intro-chiens { text-align: center; margin: 0 auto 34px; max-width: 760px; }
+.form-chiens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; background: var(--blanc); padding: 25px; border: 1px solid var(--bordure); box-shadow: var(--ombre); }
+.champ { display: flex; flex-direction: column; min-width: 0; gap: 7px; }
+.recherche-races { grid-column: span 4; }
+.champ label { font-size: 13px; font-weight: bold; color: var(--vert); }
+.champ input, .champ select { font: inherit; font-size: 14px; padding: 13px; min-width: 0; width: 100%; color: var(--texte); border: 1px solid var(--bordure); background: var(--creme); border-radius: 2px; }
+.champ input:focus-visible, .champ select:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.actions-filtres { grid-column: span 4; display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+.actions-filtres button, .pagination-races a { background: var(--vert); border: 1px solid var(--or); color: var(--creme); padding: 12px 20px; font-size: 13px; font-weight: bold; text-decoration: none; }
+.actions-filtres a, .retour-races, .lien-race, .note-races a, .aucun-resultat a { color: var(--vert-doux); font-size: 13px; font-weight: bold; }
+.nombre-resultats { margin: 30px 0 16px; }
+.grille-races { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 24px; }
+.carte-race { display: flex; flex-direction: column; overflow: hidden; background: var(--blanc); border: 1px solid var(--bordure); border-top: 3px solid var(--or); border-radius: 5px; box-shadow: var(--ombre); }
+.photo-race, .photo-fiche { min-width: 0; margin: 0; }
+.photo-race img { display: block; width: 100%; height: 210px; object-fit: cover; background: var(--creme); }
+.photo-race figcaption, .photo-fiche figcaption { font-size: 10px; line-height: 1.5; padding: 8px 12px; color: var(--gris); overflow-wrap: anywhere; }
+.photo-race figcaption a, .photo-fiche figcaption a { color: var(--vert-doux); }
+.contenu-race { flex: 1; display: flex; align-items: flex-start; flex-direction: column; gap: 9px; padding: 22px; }
+.groupe-race { color: #806334; font-weight: bold; font-size: 11px; letter-spacing: 1px; }
+.contenu-race p { margin: 0; font-size: 13px; }
+.contenu-race h3 { font-family: Georgia, serif; font-weight: normal; font-size: 23px; color: var(--vert); }
+.contenu-race h3 a { text-decoration: none; color: inherit; }
+.lien-race { display: inline-block; margin-top: auto; padding-top: 10px; }
+.pagination-races { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 34px auto; font-size: 14px; }
+.note-races { margin-top: 28px; font-size: 13px; }
+.aucun-resultat { background: var(--blanc); border: 1px solid var(--bordure); padding: 30px; text-align: center; }
+.aucun-resultat h3 { margin-bottom: 12px; font-family: Georgia, serif; color: var(--vert); }
+.retour-races { display: inline-block; margin-bottom: 30px; }
+.resume-race { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; border: 1px solid var(--bordure); background: var(--blanc); box-shadow: var(--ombre); padding: 28px; }
+.photo-fiche { flex: 1 1 300px; }
+.photo-fiche img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: var(--creme); }
+.titre-race { flex: 1 1 300px; min-width: 0; }
+.titre-race h3 { margin: 16px 0 10px; font-family: Georgia, serif; color: var(--vert); font-weight: normal; }
+.rubrique-race { margin-top: 34px; padding: 32px 0; border-top: 1px solid var(--bordure); }
+.rubrique-race h3 { color: var(--vert); font: normal 28px Georgia, serif; margin-bottom: 20px; }
+.rubrique-race h4 { color: var(--vert); font-size: 14px; margin: 25px 0 12px; }
+.donnees-race, .indicateurs-race { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+.donnees-race div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--bordure); }
+.donnees-race dt, .indicateur-race span { color: var(--gris); font-size: 14px; }
+.donnees-race dd { color: var(--vert); font-size: 14px; font-weight: bold; }
+.indicateur-race { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--bordure); }
+.indicateur-race > div { display: flex; align-items: center; gap: 12px; }
+.indicateur-race meter { flex: 1; min-width: 0; height: 12px; accent-color: var(--or); }
+.indicateur-race strong { font-size: 13px; color: var(--vert); }
+.activite-race { background: var(--blanc); border-left: 3px solid var(--or); padding: 20px; margin-top: 24px; }
+.tags-race { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; }
+.tags-race li { border: 1px solid var(--bordure); padding: 8px 12px; background: var(--blanc); color: var(--vert); font-size: 13px; }
+.sources-race { list-style: none; display: grid; gap: 12px; }
+.sources-race a { color: var(--vert-doux); font-size: 14px; overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+    .form-chiens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .recherche-races, .actions-filtres { grid-column: span 2; }
+}
+@media (max-width: 520px) {
+    .form-chiens, .donnees-race, .indicateurs-race { grid-template-columns: 1fr; }
+    .recherche-races, .actions-filtres { grid-column: span 1; }
+    .resume-race { padding: 16px; gap: 20px; }
+    .grille-races { grid-template-columns: 1fr; }
+}

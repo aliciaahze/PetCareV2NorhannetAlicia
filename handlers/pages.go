@@ -6,6 +6,8 @@ import (
 	"log"
 	"net/http"
 	"path/filepath"
+
+	"petcarev2/services"
 )
 
 type DonneesPage struct {
@@ -14,11 +16,15 @@ type DonneesPage struct {
 	Code         int
 	Message      string
 	StyleAccueil bool
+	StyleChiens  bool
 }
 
 type Pages struct {
 	accueil *template.Template
 	erreur  *template.Template
+	chiens  *template.Template
+	detailChien *template.Template
+	api SourceChiens
 }
 
 func NouvellesPages(dossier string) (*Pages, error) {
@@ -34,7 +40,23 @@ func NouvellesPages(dossier string) (*Pages, error) {
 		return nil, err
 	}
 
-	return &Pages{accueil: accueil, erreur: erreur}, nil
+	chiens, err := template.ParseFiles(layout, filepath.Join(dossier, "chiens.html"))
+	if err != nil {
+		return nil, err
+	}
+
+	detail, err := template.ParseFiles(layout, filepath.Join(dossier, "detail_chien.html"))
+	if err != nil {
+		return nil, err
+	}
+
+	return &Pages{
+		accueil: accueil,
+		erreur: erreur,
+		chiens: chiens,
+		detailChien: detail,
+		api: services.NouvelleDogAPI("https://dogapi.dog/api/v2"),
+	}, nil
 }
 
 func (p *Pages) Accueil(w http.ResponseWriter, r *http.Request) {
@@ -64,7 +86,7 @@ func (p *Pages) afficherErreur(w http.ResponseWriter, code int, message string) 
 	})
 }
 
-func (p *Pages) afficher(w http.ResponseWriter, tmpl *template.Template, code int, donnees DonneesPage) {
+func (p *Pages) afficher(w http.ResponseWriter, tmpl *template.Template, code int, donnees any) {
 	var contenu bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&contenu, "layout", donnees); err != nil {
 		log.Printf("Erreur de template : %v", err)

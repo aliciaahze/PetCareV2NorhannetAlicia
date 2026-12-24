@@ -1,0 +1,62 @@
+{{define "contenu"}}
+<main class="page-chiens fiche-race">
+    <a class="retour-races" href="/chiens">← Retour aux races</a>
+    <section class="resume-race">
+        {{with .Race.Photo}}
+        <figure class="photo-fiche">
+            <img src="{{.Affichage}}" alt="{{$.Race.Attributs.Nom}}" width="500" height="450">
+            <figcaption><a href="{{.Attribution.URLSource}}">{{.Attribution.Auteur}}</a> · <a href="{{.Attribution.URLLicence}}">{{.Attribution.Licence}}</a></figcaption>
+        </figure>
+        {{end}}
+        <div class="titre-race">
+            {{if .Race.NomGroupe}}<p class="groupe-race">{{.Race.NomGroupe}}</p>{{end}}
+            <h2>{{.Race.Attributs.Nom}}</h2>
+            {{with .Race.Attributs.Origine.Pays}}<p>Origine : {{.}}</p>{{end}}
+            {{with .Race.Attributs.AutresNoms}}<p>Autres noms : {{range $i, $nom := .}}{{if $i}}, {{end}}{{$nom}}{{end}}</p>{{end}}
+            {{with .Race.Attributs.Description}}<h3>Description de la source (en anglais)</h3><p lang="en">{{.}}</p>{{end}}
+        </div>
+    </section>
+    {{with .Race.Attributs}}
+    <section class="rubrique-race">
+        <h3>Caractéristiques physiques</h3>
+        <dl class="donnees-race">
+            {{if or .Vie.Min .Vie.Max}}<div><dt>Espérance de vie</dt><dd>{{.Vie.Texte "ans"}}</dd></div>{{end}}
+            {{if or .PoidsMale.Min .PoidsMale.Max}}<div><dt>Poids du mâle</dt><dd>{{.PoidsMale.Texte "kg"}}</dd></div>{{end}}
+            {{if or .PoidsFemelle.Min .PoidsFemelle.Max}}<div><dt>Poids de la femelle</dt><dd>{{.PoidsFemelle.Texte "kg"}}</dd></div>{{end}}
+            {{if or .TailleMale.Min .TailleMale.Max}}<div><dt>Taille du mâle</dt><dd>{{.TailleMale.Texte "cm"}}</dd></div>{{end}}
+            {{if or .TailleFemelle.Min .TailleFemelle.Max}}<div><dt>Taille de la femelle</dt><dd>{{.TailleFemelle.Texte "cm"}}</dd></div>{{end}}
+        </dl>
+    </section>
+    <section class="rubrique-race">
+        <h3>Besoins et comportement</h3>
+        <p>Indications générales issues de Dog API. À adapter à l'âge, à la santé, au caractère et au quotidien de chaque chien.</p>
+        <div class="indicateurs-race">
+            {{range .Caracteristiques.Indicateurs}}
+            <div class="indicateur-race">
+                <span>{{.Nom}}</span>
+                <div><meter min="0" max="5" value="{{.Valeur}}" aria-label="{{.Nom}}"></meter><strong>{{.Valeur}} / 5</strong></div>
+            </div>
+            {{else}}<p>Indicateurs non renseignés dans la source.</p>{{end}}
+        </div>
+        {{with .Caracteristiques.ActiviteMinutes}}
+        <p class="activite-race">Activité quotidienne indicative de la source : <strong>{{.}} minutes.</strong> Ce n'est pas une prescription individuelle.</p>
+        {{end}}
+        {{with .Caracteristiques.Temperament}}
+        <h4>Tempérament (source en anglais)</h4>
+        <ul class="tags-race" lang="en">{{range .}}<li>{{.}}</li>{{end}}</ul>
+        {{end}}
+    </section>
+    <section class="rubrique-race">
+        <h3>Santé et prévention</h3>
+        <p>Les prédispositions et dépistages spécifiques à cette race restent à documenter. Une information manquante ne signifie pas une absence de risque. Pour un bilan adapté, consultez un vétérinaire.</p>
+    </section>
+    {{with .Sources}}
+    <section class="rubrique-race">
+        <h3>Sources de la fiche</h3>
+        <ul class="sources-race">{{range .}}<li><a href="{{.URL}}">{{.Titre}}</a></li>{{end}}</ul>
+    </section>
+    {{end}}
+    {{end}}
+    <p class="note-races">Données de la race : <a href="https://dogapi.dog/docs/api-v2">Dog API</a>.</p>
+</main>
+{{end}}

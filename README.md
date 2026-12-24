@@ -12,9 +12,9 @@ PETCARE est un projet étudiant DataDex (Ynov) dédié au bien-être des chiens.
 
 Go, HTML et CSS uniquement ; bibliothèque standard Go. Recherche sur deux propriétés au minimum, trois filtres cumulables, pagination réglable, favoris persistants dans un seul fichier JSON côté serveur, gestion des erreurs, navigation commune, README et FAQ de retour d'expérience.
 
-## API envisagée
+## API utilisée pour le prototype
 
-[Dog API v2](https://dogapi.dog/docs/api-v2), à tester dans Postman et à faire valider par un encadrant :
+[Dog API v2](https://dogapi.dog/docs/api-v2), testée dans PowerShell ; test Postman et validation de l'encadrant à confirmer :
 
 | Méthode | Endpoint | Utilisation prévue |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Les critères de besoins et de santé devront être documentés séparément si 
 ## Feuille de route
 
 - [ ] Valider le thème et les endpoints.
-- [ ] Socle Go et accueil.
+- [x] Socle Go et accueil.
 - [ ] Connexion API, collection et détails.
 - [ ] Recherche, filtres, pagination.
 - [ ] Favoris JSON.
@@ -51,11 +51,13 @@ Ouvrir http://localhost:8080. Le serveur doit être lancé depuis la racine du d
 
 | Route | Description |
 | --- | --- |
-| GET / | Accueil et présentation des futurs univers |
+| GET / | Accueil et présentation du site |
+| GET /chiens | Catalogue, recherche, filtres et pagination réalisés côté Go |
+| GET /chien?id=… | Détail d'une race par son identifiant Dog API |
 | GET /static/… | Feuilles de style |
 | Route inconnue | Page d'erreur 404 |
 
-Les sections Comprendre son chien et Prévention sont présentées sur l'accueil ; leurs pages dédiées seront ajoutées dans les branches suivantes. La photographie d'accueil provient d'Unsplash, comme dans la V1.
+Le catalogue et les fiches sont accessibles depuis l'accueil. Les groupes sont traduits à partir de la classification Dog API ; descriptions et tempéraments sont encore dans la langue source. Les prédispositions de santé restent à documenter. La page Prévention est prévue dans une étape suivante. La photographie d'accueil provient d'Unsplash, comme dans la V1.
 
 ## Organisation Git
 

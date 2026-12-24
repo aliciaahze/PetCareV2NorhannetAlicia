@@ -1,0 +1,80 @@
+{{define "contenu"}}
+<main class="page-chiens">
+    <section class="intro-chiens">
+        <h2>Comprendre son chien</h2>
+        <p>Explorez les races et leurs besoins pour mieux connaître votre compagnon ou préparer une adoption responsable.</p>
+    </section>
+    <form class="form-chiens" method="get" action="/chiens">
+        <div class="champ recherche-races">
+            <label for="q">Rechercher une race</label>
+            <input id="q" name="q" type="search" value="{{.Criteres.Recherche}}" placeholder="Nom, origine ou autre appellation">
+        </div>
+        <div class="champ">
+            <label for="groupe">Groupe de races</label>
+            <select id="groupe" name="groupe">
+                <option value="">Tous les groupes</option>
+                {{range .Groupes}}
+                <option value="{{.ID}}"{{if eq .ID $.Criteres.Groupe}} selected{{end}}>{{.NomFrancais}}</option>
+                {{end}}
+            </select>
+        </div>
+        <div class="champ">
+            <label for="energie">Niveau d'énergie</label>
+            <select id="energie" name="energie">
+                <option value="0">Tous</option>
+                {{range .Niveaux}}<option value="{{.}}"{{if eq . $.Criteres.Energie}} selected{{end}}>{{.}} / 5</option>{{end}}
+            </select>
+        </div>
+        <div class="champ">
+            <label for="appartement">Adaptation en appartement</label>
+            <select id="appartement" name="appartement">
+                <option value="0">Toutes</option>
+                {{range .Niveaux}}<option value="{{.}}"{{if eq . $.Criteres.Appartement}} selected{{end}}>{{.}} / 5</option>{{end}}
+            </select>
+        </div>
+        <div class="champ">
+            <label for="par_page">Races par page</label>
+            <select id="par_page" name="par_page">
+                {{range .TaillesPage}}<option value="{{.}}"{{if eq . $.Criteres.ParPage}} selected{{end}}>{{.}}</option>{{end}}
+            </select>
+        </div>
+        <div class="actions-filtres">
+            <button type="submit">Appliquer</button>
+            <a href="/chiens">Réinitialiser</a>
+        </div>
+    </form>
+    <p class="nombre-resultats">{{.Pagination.Total}} race(s) trouvée(s)</p>
+    {{if .Races}}
+    <section class="grille-races" aria-label="Races de chiens">
+        {{range .Races}}
+        {{$race := .}}
+        <article class="carte-race">
+            {{with .Photo}}
+            <figure class="photo-race">
+                <a href="/chien?id={{$race.ID}}"><img src="{{.Affichage}}" alt="{{$race.Attributs.Nom}}" loading="lazy" decoding="async" width="300" height="210"></a>
+                <figcaption><a href="{{.Attribution.URLSource}}">{{.Attribution.Auteur}}</a> · <a href="{{.Attribution.URLLicence}}">{{.Attribution.Licence}}</a></figcaption>
+            </figure>
+            {{end}}
+            <div class="contenu-race">
+                {{if .NomGroupe}}<p class="groupe-race">{{.NomGroupe}}</p>{{end}}
+                <h3><a href="/chien?id={{.ID}}">{{.Attributs.Nom}}</a></h3>
+                {{with .Attributs.Origine.Pays}}<p>Origine : {{.}}</p>{{end}}
+                {{with .Attributs.Caracteristiques.Energie}}<p>Énergie : {{.}} / 5</p>{{end}}
+                <a class="lien-race" href="/chien?id={{.ID}}">Découvrir la race →</a>
+            </div>
+        </article>
+        {{end}}
+    </section>
+    {{if gt .Pagination.Pages 1}}
+    <div class="pagination-races" aria-label="Pagination">
+        {{if .Pagination.Precedent}}<a href="{{.Pagination.Precedent}}">Précédent</a>{{end}}
+        <span>Page {{.Pagination.Page}} sur {{.Pagination.Pages}}</span>
+        {{if .Pagination.Suivant}}<a href="{{.Pagination.Suivant}}">Suivant</a>{{end}}
+    </div>
+    {{end}}
+    {{else}}
+    <section class="aucun-resultat"><h3>Aucune race ne correspond à vos critères.</h3><p>Essayez une autre recherche ou effacez les filtres.</p><a href="/chiens">Afficher toutes les races</a></section>
+    {{end}}
+    <p class="note-races">Source : <a href="https://dogapi.dog/docs/api-v2">Dog API</a>. Groupes selon la classification fournie par l'API ; les notes décrivent des tendances générales, pas chaque individu.</p>
+</main>
+{{end}}

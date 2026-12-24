@@ -16,6 +16,8 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", pages.Accueil)
+	mux.HandleFunc("/chiens", pages.Chiens)
+	mux.HandleFunc("/chien", pages.DetailChien)
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	serveur := &http.Server{

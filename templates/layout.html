@@ -7,13 +7,14 @@
     <title>PETCARE - {{.Titre}}</title>
     <link rel="stylesheet" href="/static/css/base.css">
     {{if .StyleAccueil}}<link rel="stylesheet" href="/static/css/accueil.css">{{end}}
+    {{if .StyleChiens}}<link rel="stylesheet" href="/static/css/chiens.css">{{end}}
 </head>
 <body>
     <header>
         <h1><a href="/">PETCARE</a></h1>
         <nav aria-label="Navigation principale">
             <a href="/"{{if eq .Page "accueil"}} aria-current="page"{{end}}>Accueil</a>
-            <a href="/#comprendre">Comprendre son chien</a>
+            <a href="/chiens"{{if eq .Page "chiens"}} aria-current="page"{{end}}>Comprendre son chien</a>
             <a href="/#prevention">Prévention</a>
         </nav>
     </header>
